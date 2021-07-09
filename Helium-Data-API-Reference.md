@@ -208,3 +208,207 @@ Helium specific notes:
 }
 ```
 
+***
+
+
+# Account
+Reference: https://www.rosetta-api.org/docs/AccountApi.html
+
+
+### `/account/balance`
+https://www.rosetta-api.org/docs/AccountApi.html#accountbalance
+
+#### Request:
+[Schema](https://www.rosetta-api.org/docs/models/AccountBalanceRequest.html)
+
+```
+{
+    "network_identifier": {
+        "blockchain": "Helium",
+        "network": "Mainnet"
+    },
+    "account_identifier": {
+        "address": "13YuCz3mZ55HZ6hJJvQHCZXGgE8ooe2CSvbtSHQR3m5vZ1EVCNZ"
+    }
+}
+```
+
+#### Response:
+[Schema](https://www.rosetta-api.org/docs/models/AccountBalanceResponse.html)
+
+```
+{
+    "block_identifier": {
+        "index": 912081,
+        "hash": "Ut8CyGiruO31fRdeymzH4nbhYXTZX7dtZCq3SHCvQvE"
+    },
+    "balances": [
+        {
+            "value": "100000000",
+            "currency": {
+                "symbol": "HNT",
+                "decimals": 8
+            }
+        }
+    ]
+}
+```
+
+
+***
+
+
+# Block
+Reference: https://www.rosetta-api.org/docs/BlockApi.html
+
+
+### `/block`
+https://www.rosetta-api.org/docs/BlockApi.html#block
+
+#### Request
+[Schema](https://www.rosetta-api.org/docs/models/BlockRequest.html)
+
+```
+{
+    "network_identifier": {
+        "blockchain": "Helium",
+        "network": "Mainnet"
+    },
+    "block_identifier": {
+        "index": 912081,
+        "hash": "Ut8CyGiruO31fRdeymzH4nbhYXTZX7dtZCq3SHCvQvE"
+    }
+}
+```
+
+#### Response
+(Schema)[https://www.rosetta-api.org/docs/models/BlockResponse.html]
+
+```
+{
+    "block": {
+        "block_identifier": {
+            "index": 912081,
+            "hash": "Ut8CyGiruO31fRdeymzH4nbhYXTZX7dtZCq3SHCvQvE"
+        },
+        "parent_block_identifier": {
+            "index": 912080,
+            "hash": "YGjLIevh0P4DLibDM6vXqJwmNooGPBPLGYSBRXfasFQ"
+        },
+        "timestamp": 1625872925568,
+        "transactions": [
+            {
+                "transaction_identifier": {
+                    "hash": "v3GcgS3iDyrfJOP43ZPQlWYWY2sg1_2N40wxLy1rVRE"
+                },
+                "operations": [
+                    {
+                        "operation_identifier": {
+                            "index": 0
+                        },
+                        "type": "debit_op",
+                        "status": "SUCCESS",
+                        "account": {
+                            "address": "14KXevZsEJV1WwW6mgaiNHX2Pw9WBnTv3XtsL1QhETwnduwkMk7"
+                        },
+                        "amount": {
+                            "value": "-2500000000",
+                            "currency": {
+                                "symbol": "HNT",
+                                "decimals": 8
+                            }
+                        },
+                        "metadata": {
+                            "debit_category": "payment"
+                        }
+                    },
+                    {
+                        "operation_identifier": {
+                            "index": 1
+                        },
+                        "type": "credit_op",
+                        "status": "SUCCESS",
+                        "account": {
+                            "address": "13vcx7s9KYBPLH72NAzR4CG8oRhTV7T1CG5iFavh9YLpNYXpNjg"
+                        },
+                        "amount": {
+                            "value": "2500000000",
+                            "currency": {
+                                "symbol": "HNT",
+                                "decimals": 8
+                            }
+                        },
+                        "metadata": {
+                            "credit_category": "payment"
+                        }
+                    },
+                    {
+                        "operation_identifier": {
+                            "index": 2
+                        },
+                        "type": "debit_op",
+                        "status": "SUCCESS",
+                        "account": {
+                            "address": "14KXevZsEJV1WwW6mgaiNHX2Pw9WBnTv3XtsL1QhETwnduwkMk7"
+                        },
+                        "amount": {
+                            "value": "-2812136",
+                            "currency": {
+                                "symbol": "HNT",
+                                "decimals": 8
+                            }
+                        },
+                        "metadata": {
+                            "implicit_burn": true
+                        }
+                    }
+                ]
+            },
+            {
+                "transaction_identifier": {
+                    "hash": "ZSYDH-nUOCfEP1VVNKIkwH4R7Y6zeQ_LbKkikDrDGGA"
+                },
+                "operations": [
+                    {
+                        "operation_identifier": {
+                            "index": 0
+                        },
+                        "type": "debit_op",
+                        "status": "SUCCESS",
+                        "account": {
+                            "address": "13ENbEQPAvytjLnqavnbSAzurhGoCSNkGECMx7eHHDAfEaDirdY"
+                        },
+                        "amount": {
+                            "value": "0",
+                            "currency": {
+                                "symbol": "HNT",
+                                "decimals": 8
+                            }
+                        },
+                        "metadata": {
+                            "base_fee": 55000,
+                            "dc_fee": 55000,
+                            "implicit_burn": false,
+                            "staking_fee": 0
+                        }
+                    },
+                    {
+                        "operation_identifier": {
+                            "index": 1
+                        },
+                        "type": "assert_location_op",
+                        "status": "SUCCESS",
+                        "metadata": {
+                            "elevation": 37,
+                            "gain": 23,
+                            "gateway": "11FHWwPKKDe9k3VQJ9XeQNJ7mEfHjR6VxMLdg2r1m2aSwN3C6GG",
+                            "location": "8c26ee2d3adc9ff",
+                            "owner": "13T5gsz1xjjYcSZMqM9tF5rWCK3tCcEv8FogX1TWNVUsMbjrhhY"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}
+```
