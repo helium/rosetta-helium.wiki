@@ -81,30 +81,6 @@ If you see something similar to the output below, you're good to go:
         },
         {
             "peer_id": "/p2p/1125PK3KHz3w8BSvQnTVKNgpP78Rz1fMd9BiypqVzfyRfnzXBNwU"
-        },
-        {
-            "peer_id": "/p2p/1129HSVxRtFxCqQSeQmMAnUaHcZwJZ1QL9MkUpjaNRAiotHVXvHp"
-        },
-        {
-            "peer_id": "/p2p/1129VDpEVoDToAJM9qrxTLGnWMxjbUqfdGaV37r6vFQFPn5hZJhp"
-        },
-        {
-            "peer_id": "/p2p/112Nn1GuhjrUfCengXGMwkhz7mhxSqy7hiMSxYM978aqs8AWUCrv"
-        },
-        {
-            "peer_id": "/p2p/112RGsh8FK8Q2rs1UPPG9rsiGUw7xi2wVt863QMwpC8n8o1SXz65"
-        },
-        {
-            "peer_id": "/p2p/112n8jCK1vypLwX5iToKgfXMii2u9RAs3XnchJDEC9Ms5LRV7hmN"
-        },
-        {
-            "peer_id": "/p2p/11AZPAJk78uW3nRoochBSUABuxwMDNU1Gqb7mvUEGJveboaXkVt"
-        },
-        {
-            "peer_id": "/p2p/11nDRpmkJMZeHYfYkE5hp9G1UPNU1BzhYBiniExptvsSnSTQM4d"
-        },
-        {
-            "peer_id": "/p2p/11zvnDe19AhzDfZfw6cLhKurs1vJ9i4YYDEn5c89y2PJkJrsxf2"
         }
     ]
 }
