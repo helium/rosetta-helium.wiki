@@ -1,1 +1,1 @@
-Welcome to the rosetta-helium wiki!
+- [Introduction & Quick start](https://github.com/syuan100/rosetta-helium/wiki/Introduction-&-Quick-Start)
