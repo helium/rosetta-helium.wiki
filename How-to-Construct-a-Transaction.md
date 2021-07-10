@@ -66,16 +66,16 @@ Next, we submit the `options` object to [/construction/metadata](https://github.
 
 ## Step 3: [`/construction/payloads`](https://github.com/syuan100/rosetta-helium/wiki/Helium-Construction-API-Reference#constructionpayloads)
 
-Once we have our Operations and the necessary metadata, we have all the information needed to construct the unsigned transaction. By passing all the information to /construction/payloads, we will get the raw unsigned transaction and payloads in hex string format.
+Once we have our Operations and the necessary metadata, we have all the information needed to construct the unsigned transaction. By passing all the information to [/construction/payloads](https://github.com/syuan100/rosetta-helium/wiki/Helium-Construction-API-Reference#constructionpayloads), we will get the raw unsigned transaction and payloads in hex string format.
 
 ## Step 4: Signing the payloads (Outside of Rosetta)
 
 The generated payloads are then signed OUTSIDE of the Rosetta implementation. Rosetta never deals with private keys and the actual signing process for security purposes. Click here to see possible signing methods for Helium payloads. (TBD)
 
-## Step 5: `/construction/combine`
+## Step 5: [`/construction/combine`](https://github.com/syuan100/rosetta-helium/wiki/Helium-Construction-API-Reference#constructioncombine)
 
-The signatures created from the signing process are then combined with the unsigned transaction using /construction/combine, which result in the raw signed transaction (represented in base64 for Helium).
+The signatures created from the signing process are then combined with the unsigned transaction using [/construction/combine](https://github.com/syuan100/rosetta-helium/wiki/Helium-Construction-API-Reference#constructioncombine), which result in the raw signed transaction (represented in base64 for Helium).
 
-## Step 6: `/construction/submit`
+## Step 6: [`/construction/submit`](https://github.com/syuan100/rosetta-helium/wiki/Helium-Construction-API-Reference#constructionsubmit)
 
-Finally, the raw signed transaction can then be submitted to /construction/submit which will then broadcast the transaction to other peers and commit it to the blockchain. This endpoint will return a transaction hash that you can use to monitor the status of your pending transaction.
+Finally, the raw signed transaction can then be submitted to [/construction/submit](https://github.com/syuan100/rosetta-helium/wiki/Helium-Construction-API-Reference#constructionsubmit) which will then broadcast the transaction to other peers and commit it to the blockchain. This endpoint will return a transaction hash that you can use to monitor the status of your pending transaction.
