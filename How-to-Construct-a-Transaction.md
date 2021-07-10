@@ -1,6 +1,57 @@
-The key to any Rosetta Implementation is how transactions are standardized through the notion of [Operations](https://www.rosetta-api.org/docs/models/Operation.html). At a high level, Operations are Rosetta objects that have the option to contain a balance changing [Amount](https://www.rosetta-api.org/docs/models/Amount.html), along with other metadata. A single transaction can have one or more Operations to fully denote the intent of a particular transaction. For example, a simple transfer transaction may contain two Operations: One operation to deduct a specific amount from the sending account, and another operation to add a specific amount to the receiving account.
+The key to any Rosetta Implementation is how transactions are standardized through the notion of [Operations](https://www.rosetta-api.org/docs/models/Operation.html). At a high level, Operations are Rosetta objects that have the option to contain a balance changing [Amount](https://www.rosetta-api.org/docs/models/Amount.html), along with other metadata. A single transaction can have one or more Operations in a particular order to fully denote the intent of a particular transaction. 
 
-While Operation objects have a defined schema, it is up to each blockchain implementation to define a set of Operations that are able to denote various intents based on transaction types. This "intent" is then combined with metadata retrieved by /construction/metadata and then converted to raw transaction strings/payloads through /construction/payloads.
+For example, a simple transfer transaction may contain two Operations: 
+- One operation to deduct a specific amount from the sending account
+- Another operation to add a specific amount to the receiving account
+
+While Operation objects have a defined schema, it is up to each blockchain implementation to define a set of Operations that are able to denote various intents based on transaction types. For example, in our Helium implementation, a simple `payment_v2` transaction is denoted by a Debit operation of a specific amount and a corresponding Credit operation with the same amount.
+
+```
+"operations": [
+    {
+        "operation_identifier": {
+            "index": 0
+        },
+        "type": "debit_op",
+        "account": {
+            "address": "133PjQY4FFU8iWC7CwAK4kvy7vv4jNG9DTKrG28KuZfsZqPFpLo"
+        },
+        "amount": {
+            "value": "-10000000",
+            "currency": {
+                "symbol": "HNT",
+                "decimals": 8
+            }
+        },
+        "metadata": {
+            "debit_category": "payment"
+        }
+    },
+    {
+        "operation_identifier": {
+            "index": 1
+        },
+        "type": "credit_op",
+        "account": {
+            "address": "14XASpMbTophdTzmEwc2hTTyv78YmWgu2ckgUmEZeXX1poXGuHZ"
+        },
+        "amount": {
+            "value": "10000000",
+            "currency": {
+                "symbol": "HNT",
+                "decimals": 8
+            }
+        },
+        "metadata": {
+            "credit_category": "payment"
+        }
+    }
+]
+```
+
+By having discrete low level operations, we can go further and construct a multi-payment version of `payment_v2` by adding more Debit and Credit operations. In addition, this allows us to reuse Debit operations for other transactions such as staking, or reuse Credit operations for mining rewards. Lastly, we can build in guardrails while we parse to ensure that a set of Operations denote the proper intent (i.e. checking if a set of Operations for a `payment_v2` transaction always have pairs of Debit and Credit transactions with the same amounts).
+
+This array of Operations denoting a specific "intent" is then combined with metadata retrieved by /construction/metadata and then converted to raw transaction strings/payloads through /construction/payloads.
 
 The generated payloads are then signed OUTSIDE of the Rosetta implementation. Rosetta never deals with private keys and the actual signing process. Click here to see possible signing methods for Helium payloads. (TBD)
 
