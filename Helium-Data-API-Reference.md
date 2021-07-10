@@ -282,7 +282,7 @@ https://www.rosetta-api.org/docs/BlockApi.html#block
 ```
 
 #### Response
-(Schema)[https://www.rosetta-api.org/docs/models/BlockResponse.html]
+[Schema](https://www.rosetta-api.org/docs/models/BlockResponse.html)
 
 ```
 {
@@ -407,6 +407,105 @@ https://www.rosetta-api.org/docs/BlockApi.html#block
                         }
                     }
                 ]
+            }
+        ]
+    }
+}
+```
+
+***
+
+### `/block/transaction/`
+https://www.rosetta-api.org/docs/BlockApi.html#blocktransaction
+
+#### Request
+[Schema](https://www.rosetta-api.org/docs/models/BlockTransactionRequest.html)
+
+```
+{
+    "network_identifier": {
+        "blockchain": "Helium",
+        "network": "Mainnet"
+    },
+    "block_identifier": {
+        "index": 912081,
+        "hash": "Ut8CyGiruO31fRdeymzH4nbhYXTZX7dtZCq3SHCvQvE"
+    },
+    "transaction_identifier": {
+        "hash": "v3GcgS3iDyrfJOP43ZPQlWYWY2sg1_2N40wxLy1rVRE"
+    }
+}
+```
+
+#### Response
+[Schema](https://www.rosetta-api.org/docs/models/BlockTransactionResponse.html)
+
+```
+{
+    "transaction": {
+        "transaction_identifier": {
+            "hash": "v3GcgS3iDyrfJOP43ZPQlWYWY2sg1_2N40wxLy1rVRE"
+        },
+        "operations": [
+            {
+                "operation_identifier": {
+                    "index": 0
+                },
+                "type": "debit_op",
+                "status": "SUCCESS",
+                "account": {
+                    "address": "14KXevZsEJV1WwW6mgaiNHX2Pw9WBnTv3XtsL1QhETwnduwkMk7"
+                },
+                "amount": {
+                    "value": "-2500000000",
+                    "currency": {
+                        "symbol": "HNT",
+                        "decimals": 8
+                    }
+                },
+                "metadata": {
+                    "debit_category": "payment"
+                }
+            },
+            {
+                "operation_identifier": {
+                    "index": 1
+                },
+                "type": "credit_op",
+                "status": "SUCCESS",
+                "account": {
+                    "address": "13vcx7s9KYBPLH72NAzR4CG8oRhTV7T1CG5iFavh9YLpNYXpNjg"
+                },
+                "amount": {
+                    "value": "2500000000",
+                    "currency": {
+                        "symbol": "HNT",
+                        "decimals": 8
+                    }
+                },
+                "metadata": {
+                    "credit_category": "payment"
+                }
+            },
+            {
+                "operation_identifier": {
+                    "index": 2
+                },
+                "type": "debit_op",
+                "status": "SUCCESS",
+                "account": {
+                    "address": "14KXevZsEJV1WwW6mgaiNHX2Pw9WBnTv3XtsL1QhETwnduwkMk7"
+                },
+                "amount": {
+                    "value": "-2812136",
+                    "currency": {
+                        "symbol": "HNT",
+                        "decimals": 8
+                    }
+                },
+                "metadata": {
+                    "implicit_burn": true
+                }
             }
         ]
     }
