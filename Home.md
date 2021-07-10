@@ -85,3 +85,5 @@ If you see something similar to the output below, you're good to go:
     ]
 }
 ```
+
+Now you're read to [learn how to construction a transaction](https://github.com/syuan100/rosetta-helium/wiki/How-to-Construct-a-Transaction)!
