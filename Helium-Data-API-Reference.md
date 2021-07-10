@@ -239,14 +239,21 @@ https://www.rosetta-api.org/docs/AccountApi.html#accountbalance
 ```
 {
     "block_identifier": {
-        "index": 912081,
-        "hash": "Ut8CyGiruO31fRdeymzH4nbhYXTZX7dtZCq3SHCvQvE"
+        "index": 910762,
+        "hash": "DHHmEkNYZ_eh5E_FqQrMpqGWcR0cFLSJlTvp9fXPeRI"
     },
     "balances": [
         {
-            "value": "100000000",
+            "value": "11580567966",
             "currency": {
                 "symbol": "HNT",
+                "decimals": 8
+            }
+        },
+        {
+            "value": "0",
+            "currency": {
+                "symbol": "HST",
                 "decimals": 8
             }
         }
