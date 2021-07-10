@@ -14,7 +14,7 @@ While Operation objects have a defined schema, it is up to each blockchain imple
         },
         "type": "debit_op",
         "account": {
-            "address": "133PjQY4FFU8iWC7CwAK4kvy7vv4jNG9DTKrG28KuZfsZqPFpLo"
+            "address": "..."
         },
         "amount": {
             "value": "-10000000",
@@ -33,7 +33,7 @@ While Operation objects have a defined schema, it is up to each blockchain imple
         },
         "type": "credit_op",
         "account": {
-            "address": "14XASpMbTophdTzmEwc2hTTyv78YmWgu2ckgUmEZeXX1poXGuHZ"
+            "address": "..."
         },
         "amount": {
             "value": "10000000",
