@@ -196,13 +196,13 @@ Helium specific notes:
     },
     "peers": [
         {
-            "peer_id": "/p2p/1123Uv91jSzGAyksPkyphLf7vp6VnWRVTcZfi9kS1Hgr7GArYKzf"
+            "peer_id": "..."
         },
         {
-            "peer_id": "/p2p/1123wkBL6LuPSGHhmNP8A1s8LcfdNLbzMcXj9G6ZdwjHYthvY3t8"
+            "peer_id": "..."
         },
         {
-            "peer_id": "/p2p/1125PK3KHz3w8BSvQnTVKNgpP78Rz1fMd9BiypqVzfyRfnzXBNwU"
+            "peer_id": "..."
         }
     ]
 }
@@ -228,7 +228,7 @@ https://www.rosetta-api.org/docs/AccountApi.html#accountbalance
         "network": "Mainnet"
     },
     "account_identifier": {
-        "address": "13YuCz3mZ55HZ6hJJvQHCZXGgE8ooe2CSvbtSHQR3m5vZ1EVCNZ"
+        "address": "..."
     }
 }
 ```
@@ -306,7 +306,7 @@ https://www.rosetta-api.org/docs/BlockApi.html#block
         "transactions": [
             {
                 "transaction_identifier": {
-                    "hash": "v3GcgS3iDyrfJOP43ZPQlWYWY2sg1_2N40wxLy1rVRE"
+                    "hash": "..."
                 },
                 "operations": [
                     {
@@ -316,7 +316,7 @@ https://www.rosetta-api.org/docs/BlockApi.html#block
                         "type": "debit_op",
                         "status": "SUCCESS",
                         "account": {
-                            "address": "14KXevZsEJV1WwW6mgaiNHX2Pw9WBnTv3XtsL1QhETwnduwkMk7"
+                            "address": "..."
                         },
                         "amount": {
                             "value": "-2500000000",
@@ -336,7 +336,7 @@ https://www.rosetta-api.org/docs/BlockApi.html#block
                         "type": "credit_op",
                         "status": "SUCCESS",
                         "account": {
-                            "address": "13vcx7s9KYBPLH72NAzR4CG8oRhTV7T1CG5iFavh9YLpNYXpNjg"
+                            "address": "..."
                         },
                         "amount": {
                             "value": "2500000000",
@@ -356,7 +356,7 @@ https://www.rosetta-api.org/docs/BlockApi.html#block
                         "type": "debit_op",
                         "status": "SUCCESS",
                         "account": {
-                            "address": "14KXevZsEJV1WwW6mgaiNHX2Pw9WBnTv3XtsL1QhETwnduwkMk7"
+                            "address": "..."
                         },
                         "amount": {
                             "value": "-2812136",
@@ -373,7 +373,7 @@ https://www.rosetta-api.org/docs/BlockApi.html#block
             },
             {
                 "transaction_identifier": {
-                    "hash": "ZSYDH-nUOCfEP1VVNKIkwH4R7Y6zeQ_LbKkikDrDGGA"
+                    "hash": "..."
                 },
                 "operations": [
                     {
@@ -383,7 +383,7 @@ https://www.rosetta-api.org/docs/BlockApi.html#block
                         "type": "debit_op",
                         "status": "SUCCESS",
                         "account": {
-                            "address": "13ENbEQPAvytjLnqavnbSAzurhGoCSNkGECMx7eHHDAfEaDirdY"
+                            "address": "..."
                         },
                         "amount": {
                             "value": "0",
@@ -408,9 +408,9 @@ https://www.rosetta-api.org/docs/BlockApi.html#block
                         "metadata": {
                             "elevation": 37,
                             "gain": 23,
-                            "gateway": "11FHWwPKKDe9k3VQJ9XeQNJ7mEfHjR6VxMLdg2r1m2aSwN3C6GG",
-                            "location": "8c26ee2d3adc9ff",
-                            "owner": "13T5gsz1xjjYcSZMqM9tF5rWCK3tCcEv8FogX1TWNVUsMbjrhhY"
+                            "gateway": "...",
+                            "location": "...",
+                            "owner": "..."
                         }
                     }
                 ]
@@ -439,7 +439,7 @@ https://www.rosetta-api.org/docs/BlockApi.html#blocktransaction
         "hash": "Ut8CyGiruO31fRdeymzH4nbhYXTZX7dtZCq3SHCvQvE"
     },
     "transaction_identifier": {
-        "hash": "v3GcgS3iDyrfJOP43ZPQlWYWY2sg1_2N40wxLy1rVRE"
+        "hash": "..."
     }
 }
 ```
@@ -451,7 +451,7 @@ https://www.rosetta-api.org/docs/BlockApi.html#blocktransaction
 {
     "transaction": {
         "transaction_identifier": {
-            "hash": "v3GcgS3iDyrfJOP43ZPQlWYWY2sg1_2N40wxLy1rVRE"
+            "hash": "..."
         },
         "operations": [
             {
@@ -461,7 +461,7 @@ https://www.rosetta-api.org/docs/BlockApi.html#blocktransaction
                 "type": "debit_op",
                 "status": "SUCCESS",
                 "account": {
-                    "address": "14KXevZsEJV1WwW6mgaiNHX2Pw9WBnTv3XtsL1QhETwnduwkMk7"
+                    "address": "..."
                 },
                 "amount": {
                     "value": "-2500000000",
@@ -481,7 +481,7 @@ https://www.rosetta-api.org/docs/BlockApi.html#blocktransaction
                 "type": "credit_op",
                 "status": "SUCCESS",
                 "account": {
-                    "address": "13vcx7s9KYBPLH72NAzR4CG8oRhTV7T1CG5iFavh9YLpNYXpNjg"
+                    "address": "..."
                 },
                 "amount": {
                     "value": "2500000000",
@@ -501,7 +501,7 @@ https://www.rosetta-api.org/docs/BlockApi.html#blocktransaction
                 "type": "debit_op",
                 "status": "SUCCESS",
                 "account": {
-                    "address": "14KXevZsEJV1WwW6mgaiNHX2Pw9WBnTv3XtsL1QhETwnduwkMk7"
+                    "address": "..."
                 },
                 "amount": {
                     "value": "-2812136",
