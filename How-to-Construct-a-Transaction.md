@@ -51,8 +51,31 @@ While Operation objects have a defined schema, it is up to each blockchain imple
 
 By having discrete low level operations, we can go further and construct a multi-payment version of `payment_v2` by adding more Debit and Credit operations. In addition, this allows us to reuse Debit operations for other transactions such as staking, or reuse Credit operations for mining rewards. Lastly, we can build in guardrails while we parse to ensure that a set of Operations denote the proper intent (i.e. checking if a set of Operations for a `payment_v2` transaction always have pairs of Debit and Credit transactions with the same amounts).
 
-This array of Operations denoting a specific "intent" is then combined with metadata retrieved by /construction/metadata and then converted to raw transaction strings/payloads through /construction/payloads.
+See how Operations can be combined to create specific Helium transactions here. (TBD)
 
-The generated payloads are then signed OUTSIDE of the Rosetta implementation. Rosetta never deals with private keys and the actual signing process. Click here to see possible signing methods for Helium payloads. (TBD)
+Once we know what set of Operations we want to use to create a transaction, we are ready to begin our transaction creation journey.
 
-The signatures created from the signing process are then combined with the unsigned transaction using /construction/combine, which result in the raw signed transaction (represented in base64 for Helium). This raw signed transaction is then passed to /construction/submit where the transaction is broadcasted to the blockchain.
+
+## Step 1: `/construction/preprocess`
+
+Our first stop is preprocessing. When constructing a transaction, we often need information that can only be retrieved on-chain and online. In order to determine what information we need to retrieve, we first send our array of Operations to /construction/preprocess. This will return an `options` object that contains all the necessary information for us to gather the metadata we need.
+
+## Step 2: `/construction/metadata`
+
+Next, we submit the `options` object to /construction/metadata which will take our requests and fetch the metadata we need. For Helium, metadata will almost always mean the current `chain_vars` and the current `nonce` of the account sending the transaction.
+
+## Step 3: `/construction/payloads`
+
+Once we have our Operations and the necessary metadata, we have all the information needed to construct the unsigned transaction. By passing all the information to /construction/payloads, we will get the raw unsigned transaction and payloads in hex string format.
+
+## Step 4: Signing the payloads (Outside of Rosetta)
+
+The generated payloads are then signed OUTSIDE of the Rosetta implementation. Rosetta never deals with private keys and the actual signing process for security purposes. Click here to see possible signing methods for Helium payloads. (TBD)
+
+## Step 5: `/construction/combine`
+
+The signatures created from the signing process are then combined with the unsigned transaction using /construction/combine, which result in the raw signed transaction (represented in base64 for Helium).
+
+## Step 6: `/construction/submit`
+
+Finally, the raw signed transaction can then be submitted to /construction/submit which will then broadcast the transaction to other peers and commit it to the blockchain. This endpoint will return a transaction hash that you can use to monitor the status of your pending transaction.
