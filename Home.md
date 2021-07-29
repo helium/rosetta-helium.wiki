@@ -92,25 +92,25 @@ Now you're ready to [learn how to construct a transaction](https://github.com/sy
 
 | Transaction | Data API | Construction API |
 |-------------|----------|------------------|
-| payment_v1 | Balance changing |  |
-| payment_v2 | Balance changing | Supported |
-| reward_v1 | Balance changing |  |
-| reward_v2 | Balance changing |  | 
-| security_coinbase_v1 |  Balance changing  |  |
-| security_exchange_v1 | Balance changing |  |
-| token_burn_v1 | Balance changing |  |
-| transfer_hotspot_v1 | Balance changing |  |
-| stake_validator_v1 | Balance changing |  |
-| unstake_validator_v1 | Balance changing |  |
-| transfer_validator_v1 | Balance changing |  |
-| create_htlc_v1 | Balance changing |  |
-| redeem_htlc_v1 | Balance changing |  |
-| add_gateway_v1 | Balance changing |  |
-| assert_location_v1 | Balance changing |  |
-| assert_location_v2 | Balance changing |  |
-| oui_v1 | Balance changing |  |
-| routing_v1 | Balance changing |  |
-| state_channel_open_v1 | Balance changing |  |
+| payment_v1 | Supported |  |
+| payment_v2 | Supported | Supported |
+| reward_v1 | Supported |  |
+| reward_v2 | Supported |  |
+| security_coinbase_v1 | Supported |  |
+| security_exchange_v1 | Supported |  |
+| token_burn_v1 | Supported |  |
+| transfer_hotspot_v1 | Supported |  |
+| stake_validator_v1 | Supported |  |
+| unstake_validator_v1 | Supported |  |
+| transfer_validator_v1 | Supported |  |
+| create_htlc_v1 | Supported |  |
+| redeem_htlc_v1 | Supported |  |
+| add_gateway_v1 | Supported |  |
+| assert_location_v1 | Supported |  |
+| assert_location_v2 | Supported |  |
+| oui_v1 | Supported |  |
+| routing_v1 | Supported |  |
+| state_channel_open_v1 | Supported |  |
 | dc_coinbase_v1 | Pass through |  |
 | state_channel_close_v1 |  Pass through |  |
 | gen_gateway_v1 |  Pass through |  |
