@@ -87,3 +87,35 @@ If you see something similar to the output below, you're good to go:
 ```
 
 Now you're ready to [learn how to construct a transaction](https://github.com/syuan100/rosetta-helium/wiki/1.-How-to-Construct-a-Transaction)!
+
+# Supported Transactions (At-a-glance)
+
+| Transaction | Data API | Construction API |
+|-------------|----------|------------------|
+| payment_v1 | Balance changing |  |
+| payment_v2 | Balance changing | Supported |
+| reward_v1 | Balance changing |  |
+| reward_v2 | Balance changing |  | 
+| security_coinbase_v1 |  Balance changing  |  |
+| security_exchange_v1 | Balance changing |  |
+| token_burn_v1 | Balance changing |  |
+| transfer_hotspot_v1 | Balance changing |  |
+| stake_validator_v1 | Balance changing |  |
+| unstake_validator_v1 | Balance changing |  |
+| transfer_validator_v1 | Balance changing |  |
+| create_htlc_v1 | Balance changing |  |
+| redeem_htlc_v1 | Balance changing |  |
+| add_gateway_v1 | Balance changing |  |
+| assert_location_v1 | Balance changing |  |
+| assert_location_v2 | Balance changing |  |
+| oui_v1 | Balance changing |  |
+| routing_v1 | Balance changing |  |
+| state_channel_open_v1 | Balance changing |  |
+| dc_coinbase_v1 | Pass through |  |
+| state_channel_close_v1 |  Pass through |  |
+| gen_gateway_v1 |  Pass through |  |
+| poc_request_v1 |  Pass through |  |
+| poc_receipt_v1 |  Pass through |  |
+| consensus_group_v1 |  Pass through |  |
+| vars_v1 |  Pass through |  |
+| price_oracle_v1 |  Pass through |  |
