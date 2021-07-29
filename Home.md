@@ -36,8 +36,8 @@ _*Please wait 5 minutes for the node to boot up, connect to peers, and expose ne
 #### Usage
 The Rosetta API lives at port `8080` for both the [Data API](https://www.rosetta-api.org/docs/data_api_introduction.html) and [Construction API](https://www.rosetta-api.org/docs/construction_api_introduction.html). Click the links below to view specific implementations and supported operations for each endpoint below:
 
-- [Helium Construction API](https://github.com/syuan100/rosetta-helium/wiki/4.-Construction-API-Reference)
-- [Helium Data API](https://github.com/syuan100/rosetta-helium/wiki/5.-Data-API-Reference)
+- [Helium Construction API](https://github.com/syuan100/rosetta-helium/wiki/5.-Construction-API-Reference)
+- [Helium Data API](https://github.com/syuan100/rosetta-helium/wiki/6.-Data-API-Reference)
 
 As a quick test, you can try posting the JSON below to `localhost:8080/network/status` to see if the node is ready to use:
 
