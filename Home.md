@@ -2,7 +2,7 @@
 
 This implementation of the Rosetta API for the Helium blockchain consists of three components wrapped within a docker environment:
 - Core Rosetta API interface (golang)
-- Blockchain node (erlang)
+- [Blockchain node (fork)](https://github.com/syuan100/blockchain-node/tree/syuan100-rosetta-api) (erlang)
 - Transaction constructor (nodejs)
 
 # Limitations
@@ -23,12 +23,12 @@ docker build . -t rosetta-helium:latest
 #### Run*
 Local data is stored in `helium-data`
 ```text
-docker run -d --rm --ulimit "nofile=100000:100000" -v "$(pwd)/helium-data:/app/blockchain-node/data" -p 8080:8080 -p 44158:44158 rosetta-helium:latest
+docker run -d --rm --init --ulimit "nofile=1000000:1000000" -v "$(pwd)/helium-data:/data" -p 8080:8080 -p 44158:44158 rosetta-helium:latest
 ```
 
 If you would like to easily access logs, use the command below. Logs will be stored in `helium-logs`
 ```text
-docker run -d --rm --ulimit "nofile=100000:100000" -v "$(pwd)/helium-data:/app/blockchain-node/data" -v "$(pwd)/helium-logs:/app/blockchain-node/log"  -p 8080:8080 -p 44158:44158 rosetta-helium:latest
+docker run -d --rm --init --ulimit "nofile=1000000:1000000" -v "$(pwd)/helium-data:/data" -v "$(pwd)/helium-logs:/var/data/log"  -p 8080:8080 -p 44158:44158 rosetta-helium:latest
 ```
 
 _*Please wait 5 minutes for the node to boot up, connect to peers, and expose necessary endpoints before using._
