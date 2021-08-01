@@ -103,8 +103,8 @@ Now you're ready to [learn how to construct a transaction](https://github.com/sy
 | stake_validator_v1 | Supported |  |
 | unstake_validator_v1 | Supported |  |
 | transfer_validator_v1 | Supported |  |
-| create_htlc_v1 | Supported |  |
-| redeem_htlc_v1 | Supported |  |
+| create_htlc_v1 | Pass through | Will be supported in the near future |
+| redeem_htlc_v1 | Pass through | Will be supported in the near future |
 | add_gateway_v1 | Supported |  |
 | assert_location_v1 | Supported |  |
 | assert_location_v2 | Supported |  |
