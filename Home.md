@@ -2,7 +2,7 @@
 
 This implementation of the Rosetta API for the Helium blockchain consists of three components wrapped within a docker environment:
 - Core Rosetta API interface (golang)
-- [Blockchain node (fork)](https://github.com/syuan100/blockchain-node/tree/syuan100-rosetta-api) (erlang)
+- [Blockchain node (fork)](https://github.com/syuan100/blockchain-node/tree/rosetta-api) (erlang)
 - Transaction constructor (nodejs)
 
 # Limitations
