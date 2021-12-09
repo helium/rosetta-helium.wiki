@@ -2,22 +2,25 @@
 
 This implementation of the Rosetta API for the Helium blockchain consists of three components wrapped within a docker environment:
 - Core Rosetta API interface (golang)
-- [Blockchain node (fork)](https://github.com/syuan100/blockchain-node/tree/rosetta-api) (erlang)
+- [Blockchain node](https://github.com/helium/blockchain-node) (erlang)
 - Transaction constructor (nodejs)
 
 # Limitations
 
-While this implementation aims to achieve Rosetta expectations as [described here](https://www.rosetta-api.org/docs/node_deployment.html), there are some limitations to provide a better user experience when deploying the API:
-- No historical balances
-- No syncing from Genesis (use latest snapshot provided by Helium repos)
+While this implementation aims to achieve Rosetta expectations as [described here](https://www.rosetta-api.org/docs/node_deployment.html), we do not currently support syncing from Genesis for Mainnet. Instead, it is best practice on the Helium network to use latest snapshot agreed upon by validators.
 
-The reason for the above is so that syncing nodes can be much quicker and much lighter than processing the entire blockchain. Because of this, historic information cannot be queried. If historic data is required, it is suggested to deploy an instance of [blockchain-etl](https://github.com/helium/blockchain-etl) that contains the full historic record in a more performant database for complex historic queries.
+The reason for the above is so that syncing nodes can be much quicker and much lighter than processing the entire blockchain. Because of this, historic information past the starting block cannot be queried.
 
 # Quick start
-
 #### Build
+Mainnet:
 ```text
 docker build . -t rosetta-helium:latest
+```
+
+Testnet:
+```text
+docker build . -f Dockerfile_testnet -t rosetta-helium:latest
 ```
 
 #### Run*
@@ -26,12 +29,17 @@ Local data is stored in `helium-data`
 docker run -d --rm --init --ulimit "nofile=1000000:1000000" -v "$(pwd)/helium-data:/data" -p 8080:8080 -p 44158:44158 rosetta-helium:latest
 ```
 
-If you would like to easily access logs, use the command below. Logs will be stored in `helium-logs`
+If you would like to easily access the blockchain_node logs, use the command below. Logs will be stored in `helium-logs`
 ```text
-docker run -d --rm --init --ulimit "nofile=1000000:1000000" -v "$(pwd)/helium-data:/data" -v "$(pwd)/helium-logs:/var/data/log"  -p 8080:8080 -p 44158:44158 rosetta-helium:latest
+docker run -d --rm --init --ulimit "nofile=1000000:1000000" -v "$(pwd)/helium-data:/data" -v "$(pwd)/helium-logs:/opt/blockchain_node/log"  -p 8080:8080 -p 44158:44158 rosetta-helium:latest
 ```
 
-_*Please wait 5 minutes for the node to boot up, connect to peers, and expose necessary endpoints before using._
+Otherwise, you can run the container with out the daemon flag `-d` as all logs will be ported to the container's `STDOUT`.
+```text
+docker run --rm --init --ulimit "nofile=1000000:1000000" -v "$(pwd)/helium-data:/data" -p 8080:8080 -p 44158:44158 rosetta-helium:latest
+```
+
+_*Please wait 10-15 minutes for the node to boot up, connect to peers, and expose necessary endpoints before using._
 
 #### Usage
 The Rosetta API lives at port `8080` for both the [Data API](https://www.rosetta-api.org/docs/data_api_introduction.html) and [Construction API](https://www.rosetta-api.org/docs/construction_api_introduction.html). Click the links below to view specific implementations and supported operations for each endpoint below:
