@@ -102,28 +102,38 @@ Now you're ready to [learn how to construct a transaction](https://github.com/he
 |-------------|----------|------------------|
 | payment_v1 | Supported |  |
 | payment_v2 | Supported | Supported |
-| reward_v1 | Supported |  |
-| reward_v2 | Supported |  |
+| rewards_v1 | Supported |  |
+| rewards_v2 | Supported |  |
 | security_coinbase_v1 | Supported |  |
 | security_exchange_v1 | Supported |  |
 | token_burn_v1 | Supported |  |
 | transfer_hotspot_v1 | Supported |  |
+| transfer_hotspot_v2 | TBD |  |
 | stake_validator_v1 | Supported |  |
 | unstake_validator_v1 | Supported |  |
 | transfer_validator_v1 | Supported |  |
-| create_htlc_v1 | Pass through | Will be supported in the near future |
-| redeem_htlc_v1 | Pass through | Will be supported in the near future |
+| transfer_validator_stake_v1 | TBD |  |
+| create_htlc_v1 | Supported | |
+| redeem_htlc_v1 | Supported| |
 | add_gateway_v1 | Supported |  |
 | assert_location_v1 | Supported |  |
 | assert_location_v2 | Supported |  |
 | oui_v1 | Supported |  |
 | routing_v1 | Supported |  |
 | state_channel_open_v1 | Supported |  |
+| update_gateway_oui_v1 | TBD | |
+| coinbase_v1 | Supported (Testnet only) | |
 | dc_coinbase_v1 | Pass through |  |
+| security_coinbase_v1 | Pass through |  |
 | state_channel_close_v1 |  Pass through |  |
 | gen_gateway_v1 |  Pass through |  |
+| gen_validator_v1 |  Pass through |  |
+| gen_price_oracle_v1 |  Pass through |  |
 | poc_request_v1 |  Pass through |  |
 | poc_receipt_v1 |  Pass through |  |
 | consensus_group_v1 |  Pass through |  |
+| consensus_group_failure_v1 |  Pass through |  |
 | vars_v1 |  Pass through |  |
 | price_oracle_v1 |  Pass through |  |
+| token_burn_exchange_rate_v1 |  Pass through |  |
+| validator_heartbeat_v1 |  Pass through |  |
